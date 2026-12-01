@@ -18,7 +18,7 @@ Não precisa de backend: as duas APIs são públicas. **Precisa de internet.**
 ```bash
 npm install      # só na primeira vez (já vem instalado)
 npm start        # abre em http://localhost:4200
-npm test         # 19 testes, sem internet (HttpTestingController)
+npm test         # 20 testes, sem internet (HttpTestingController)
 ```
 
 ## Mostrar ao vivo, em etapas

@@ -1,7 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { Observable, map, tap } from 'rxjs';
 import { API_URL } from './api';
+
+/** Nome mostrado no perfil no lugar do nome que vem da API de teste. */
+const NOME_EXIBIDO = 'Rafael';
 
 interface RespostaLogin {
   accessToken: string;
@@ -24,9 +27,18 @@ export class AuthService {
       .pipe(tap(resposta => this.guardarToken(resposta.accessToken)));
   }
 
-  /** Chamada 2: rota protegida. Só funciona com o token. */
+  /**
+   * Chamada 2: rota protegida. Só funciona com o token.
+   * O DummyJSON devolve a usuária de teste "Emily"; aqui exibimos o nome do aluno.
+   */
   perfil(): Observable<Perfil> {
-    return this.http.get<Perfil>(`${API_URL}/auth/me`);
+    return this.http.get<Perfil>(`${API_URL}/auth/me`).pipe(
+      map(p => ({
+        ...p,
+        firstName: NOME_EXIBIDO,
+        email: p.email.replace(/^emily\./i, `${NOME_EXIBIDO.toLowerCase()}.`)
+      }))
+    );
   }
 
   token(): string | null {

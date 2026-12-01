@@ -16,8 +16,8 @@
 "O token está guardado. Por que o servidor diz que não recebeu?"
 Resposta: guardar não é mandar. Ninguém pôs o token na requisição. → etapa 2.
 
-## De onde vem o token e a Emily (se perguntarem)
-- A Emily é um **usuário de teste do DummyJSON**, que tem um banco falso com 208 pessoas (`https://dummyjson.com/users`). `michaelw` / `michaelwpass` também funciona.
+## De onde vem o token e o nome (se perguntarem)
+- O usuário `emilys` é um **usuário de teste do DummyJSON** (que se chama Emily; o app exibe "Rafael" no lugar, ver `AuthService.perfil()`), que tem um banco falso com 208 pessoas (`https://dummyjson.com/users`). `michaelw` / `michaelwpass` também funciona.
 - Quem **gera** o token é o **servidor**, no login: confere usuário e senha no banco dele e devolve um **JWT** assinado. O Angular nunca cria token: só guarda e manda.
 - Cole o token em https://jwt.io (ou decodifique o meio dele em Base64) e mostre as três partes:
   - cabeçalho: `{"alg":"HS256","typ":"JWT"}`

@@ -40,6 +40,17 @@ describe('AuthService', () => {
     expect(auth.token()).toBeNull();
   });
 
+  it('perfil: mostra o nome Rafael no lugar do nome que vem da API', () => {
+    let nome = '', email = '';
+    auth.perfil().subscribe(p => { nome = `${p.firstName} ${p.lastName}`; email = p.email; });
+    controle.expectOne(`${API_URL}/auth/me`).flush({
+      firstName: 'Emily', lastName: 'Johnson', email: 'emily.johnson@x.dummyjson.com'
+    });
+
+    expect(nome).toBe('Rafael Johnson');
+    expect(email).toBe('rafael.johnson@x.dummyjson.com');
+  });
+
   it('sair apaga o token', () => {
     localStorage.setItem('token', 'abc');
     auth.sair();

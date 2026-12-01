@@ -22,7 +22,7 @@ return next(comToken);
 E registre no `app.config.ts`. Mostre antes que, **sem registrar**, nada muda e não há erro.
 
 ## O que mostrar
-- Recarregue o perfil: **"Olá, Emily Johnson"**. `GET auth/me` → **200**, e em Request Headers aparece `Authorization: Bearer eyJ…`.
+- Recarregue o perfil: **"Olá, Rafael Johnson"**. `GET auth/me` → **200**, e em Request Headers aparece `Authorization: Bearer eyJ…`.
 - Repare que antes do `auth/me` aparece uma chamada `OPTIONS` (204): é o navegador perguntando ao servidor se pode mandar o header `Authorization` (CORS).
 - **Usar token inventado** → `auth/me` sai com `Bearer inventado` → **401**. O porteiro mandou o falso sem questionar; quem conferiu foi o servidor. O app fica parado na tela com o erro (ainda não tratamos o 401).
 
