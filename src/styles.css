@@ -1,0 +1,71 @@
+/* Visual simples e grande, pensado para projetor. */
+:root {
+  --fundo: #eef2f6;
+  --cartao: #ffffff;
+  --texto: #121922;
+  --suave: #5a6675;
+  --linha: #d3dbe4;
+  --azul: #1d5aa8;
+  --vermelho: #b32c45;
+  --dourado: #f4b53f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.topo {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 24px;
+  background: #0a2140; color: #cfe0f3;
+  border-bottom: 3px solid var(--dourado);
+}
+.topo b { color: #fff; }
+.topo .status {
+  margin-left: auto; font-family: ui-monospace, Consolas, monospace; font-size: 15px;
+  border: 1px solid #4d6f99; border-radius: 99px; padding: 2px 12px;
+}
+
+.conteudo { max-width: 760px; margin: 32px auto; padding: 0 16px; display: grid; gap: 20px; }
+
+.cartao {
+  background: var(--cartao); border: 1px solid var(--linha); border-radius: 6px;
+  padding: 22px 26px;
+}
+.cartao.estreito { max-width: 460px; width: 100%; justify-self: center; }
+.cartao.demo { border-style: dashed; border-color: var(--azul); }
+.cartao h2 { margin: 4px 0 12px; font-size: 28px; }
+
+.etiqueta {
+  font-family: ui-monospace, Consolas, monospace; font-size: 13px;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--azul);
+}
+
+label { display: block; font-weight: 600; margin: 14px 0 4px; }
+input {
+  width: 100%; font: inherit; padding: 10px 12px;
+  border: 1px solid var(--linha); border-radius: 4px;
+}
+.linha { display: flex; gap: 10px; flex-wrap: wrap; }
+.linha input { flex: 1; min-width: 180px; }
+
+button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  margin-top: 16px; padding: 10px 22px; border-radius: 4px;
+  border: 1px solid var(--azul); background: var(--azul); color: #fff;
+}
+.linha button { margin-top: 0; }
+button.secundario { background: #fff; color: var(--azul); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--dourado); outline-offset: 2px; }
+
+.suave { color: var(--suave); font-size: 15px; }
+.erro { color: var(--vermelho); font-weight: 600; }
+.resultado { font-size: 20px; font-weight: 600; }
+code { font-family: ui-monospace, Consolas, monospace; background: #f4f7fa; padding: 1px 6px; border-radius: 3px; }

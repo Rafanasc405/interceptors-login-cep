@@ -1,0 +1,19 @@
+<section class="cartao estreito">
+  <span class="etiqueta">Chamada 1 · POST /auth/login · ainda sem token</span>
+  <h2>Entrar</h2>
+
+  <label for="usuario">Usuário</label>
+  <input id="usuario" [value]="usuario()" (input)="usuario.set($any($event.target).value)">
+
+  <label for="senha">Senha</label>
+  <input id="senha" type="password" [value]="senha()" (input)="senha.set($any($event.target).value)"
+         (keyup.enter)="entrar()">
+
+  <button type="button" (click)="entrar()">Entrar</button>
+
+  @if (erro()) {
+    <p class="erro">{{ erro() }}</p>
+  }
+
+  <p class="suave">Usuário de teste do DummyJSON: <code>emilys</code> / <code>emilyspass</code>. Troque a senha para ver o 400.</p>
+</section>

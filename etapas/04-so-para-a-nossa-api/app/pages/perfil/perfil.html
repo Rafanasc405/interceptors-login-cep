@@ -1,0 +1,39 @@
+<section class="cartao">
+  <span class="etiqueta">Chamada 2 · GET /auth/me · leva o token</span>
+  @if (perfil(); as p) {
+    <h2>Olá, {{ p.firstName }} {{ p.lastName }}</h2>
+    <p class="suave">{{ p.email }}</p>
+  } @else if (erroPerfil()) {
+    <p class="erro">{{ erroPerfil() }}</p>
+  } @else {
+    <p class="suave">Carregando…</p>
+  }
+</section>
+
+<section class="cartao">
+  <span class="etiqueta">Chamada 3 · ViaCEP (Correios) · nunca leva o token</span>
+  <h2>Buscar endereço pelo CEP</h2>
+  <div class="linha">
+    <input aria-label="CEP" inputmode="numeric" maxlength="9" placeholder="40140-110"
+           [value]="cep()" (input)="aoDigitarCep($any($event.target).value)">
+    <button type="button" (click)="buscarCep()">Buscar</button>
+  </div>
+  <p class="suave">Busca sozinho no 8º dígito. Teste: 40140-110 · 99999-999 · 4014011</p>
+
+  @if (endereco(); as e) {
+    <p class="resultado">{{ e.rua }}, {{ e.bairro }} · {{ e.cidade }}/{{ e.uf }}</p>
+  }
+  @if (mensagemCep()) {
+    <p class="erro">{{ mensagemCep() }}</p>
+  }
+</section>
+
+<section class="cartao demo">
+  <span class="etiqueta">Painel do professor</span>
+  <p>Token guardado: <code>{{ auth.token()?.slice(0, 28) }}…</code></p>
+  <div class="linha">
+    <button type="button" class="secundario" (click)="usarTokenInventado()">Usar token inventado</button>
+    <button type="button" class="secundario" (click)="sair()">Sair</button>
+  </div>
+  <p class="suave">Token inventado: o interceptor manda, o servidor confere e responde 401.</p>
+</section>

@@ -1,0 +1,21 @@
+<section class="cartao">
+  <span class="etiqueta">Chamada 2 · GET /auth/me · precisa do token</span>
+  @if (perfil(); as p) {
+    <h2>Olá, {{ p.firstName }} {{ p.lastName }}</h2>
+    <p class="suave">{{ p.email }}</p>
+  } @else if (erroPerfil()) {
+    <p class="erro">{{ erroPerfil() }}</p>
+  } @else {
+    <p class="suave">Carregando…</p>
+  }
+</section>
+
+<section class="cartao demo">
+  <span class="etiqueta">Painel do professor</span>
+  <p>Token guardado: <code>{{ auth.token()?.slice(0, 28) }}…</code></p>
+  <div class="linha">
+    <button type="button" class="secundario" (click)="carregarPerfil()">Carregar perfil de novo</button>
+    <button type="button" class="secundario" (click)="usarTokenInventado()">Usar token inventado</button>
+    <button type="button" class="secundario" (click)="sair()">Sair</button>
+  </div>
+</section>
